@@ -94,6 +94,77 @@ flowchart LR
     Services -- "Formatted Resource Output" --> Client
 ```
 
+### Script Execution & Data Flow Diagram
+
+![AWS Resource Tracker Data Flow Diagram](screenshots/architecture-diagram.jpg)
+
+<details>
+<summary>View Mermaid Source (generated via GitDiagram)</summary>
+
+```mermaid
+flowchart TD
+
+subgraph group_inventory_reporting["Inventory reporting"]
+  node_inventory_script["Inventory script"]
+  node_s3_bucket_listing["S3 bucket listing"]
+  node_ec2_instance_listing["EC2 instance listing"]
+  node_lambda_function_listing["Lambda function listing"]
+  node_iam_user_listing["IAM user listing"]
+  node_printed_inventory_report["Printed inventory report"]
+end
+
+node_operator(("Operator"))
+node_aws_cli{{"AWS CLI"}}
+node_ec2_instance_role_credentials{{"EC2 instance role credentials"}}
+node_amazon_s3{{"Amazon S3"}}
+node_amazon_ec2{{"Amazon EC2"}}
+node_aws_lambda{{"AWS Lambda"}}
+node_aws_iam{{"AWS IAM"}}
+
+node_operator -->|"runs"| node_inventory_script
+node_inventory_script -->|"lists buckets"| node_s3_bucket_listing
+node_inventory_script -->|"lists instances"| node_ec2_instance_listing
+node_inventory_script -->|"lists functions"| node_lambda_function_listing
+node_inventory_script -->|"lists users"| node_iam_user_listing
+node_inventory_script -->|"prints results"| node_printed_inventory_report
+node_s3_bucket_listing -->|"requests listing"| node_aws_cli
+node_s3_bucket_listing -->|"returns buckets"| node_amazon_s3
+node_ec2_instance_listing -->|"requests listing"| node_aws_cli
+node_ec2_instance_listing -->|"returns instances"| node_amazon_ec2
+node_lambda_function_listing -->|"requests listing"| node_aws_cli
+node_lambda_function_listing -->|"returns functions"| node_aws_lambda
+node_iam_user_listing -->|"requests listing"| node_aws_cli
+node_iam_user_listing -->|"returns users"| node_aws_iam
+node_aws_cli -->|"obtains temporary credentials"| node_ec2_instance_role_credentials
+node_aws_cli -->|"queries buckets"| node_amazon_s3
+node_aws_cli -->|"queries instances"| node_amazon_ec2
+node_aws_cli -->|"queries functions"| node_aws_lambda
+node_aws_cli -->|"queries users"| node_aws_iam
+node_s3_bucket_listing -->|"supplies bucket results"| node_printed_inventory_report
+node_ec2_instance_listing -->|"supplies instance results"| node_printed_inventory_report
+node_lambda_function_listing -->|"supplies function results"| node_printed_inventory_report
+node_iam_user_listing -->|"supplies user results"| node_printed_inventory_report
+
+click node_inventory_script "https://github.com/aryan-897/aws-resource-tracker/blob/main/aws_resource_tracker.sh"
+click node_s3_bucket_listing "https://github.com/aryan-897/aws-resource-tracker/blob/main/aws_resource_tracker.sh"
+click node_ec2_instance_listing "https://github.com/aryan-897/aws-resource-tracker/blob/main/aws_resource_tracker.sh"
+click node_lambda_function_listing "https://github.com/aryan-897/aws-resource-tracker/blob/main/aws_resource_tracker.sh"
+click node_iam_user_listing "https://github.com/aryan-897/aws-resource-tracker/blob/main/aws_resource_tracker.sh"
+click node_printed_inventory_report "https://github.com/aryan-897/aws-resource-tracker/blob/main/aws_resource_tracker.sh"
+
+classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
+classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+class node_inventory_script,node_s3_bucket_listing,node_ec2_instance_listing,node_lambda_function_listing,node_iam_user_listing,node_printed_inventory_report toneBlue
+class node_operator,node_aws_cli,node_ec2_instance_role_credentials,node_amazon_s3,node_amazon_ec2,node_aws_lambda,node_aws_iam toneIndigo
+```
+
+</details>
+
 ---
 
 ## Repository Structure

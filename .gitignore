@@ -1,0 +1,32 @@
+# Private keys and certificates
+*.pem
+*.ppk
+*.key
+*.crt
+id_rsa*
+id_ed25519*
+
+# AWS credentials and local config
+.aws/
+credentials
+config
+*credentials*.csv
+*accessKeys*.csv
+
+# Environment files
+.env
+.env.*
+*.env
+
+# Editor and OS temporary files
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary outputs
+*.log
+*.tmp
+output.txt
